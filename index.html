@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fb">
+  <title>Flota Control · Gestión de transporte</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Flota Control, inicio">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span><strong>flota<span>control</span></strong><small>OPERACIONES</small></span>
+      </a>
+      <nav class="navigation" aria-label="Navegación principal">
+        <p class="nav-label">ESPACIO DE TRABAJO</p>
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">◫</span>Resumen</button>
+        <button class="nav-item" data-view="requests"><span class="nav-icon">⇄</span>Solicitudes <span class="nav-count" id="requestCount"></span></button>
+        <p class="nav-label">RECURSOS</p>
+        <button class="nav-item" data-view="vehicles"><span class="nav-icon">▱</span>Vehículos</button>
+        <button class="nav-item" data-view="drivers"><span class="nav-icon">♙</span>Conductores</button>
+        <button class="nav-item" data-view="assignments"><span class="nav-icon">⌁</span>Asignaciones</button>
+        <p class="nav-label">SEGUIMIENTO</p>
+        <button class="nav-item" data-view="incidents"><span class="nav-icon">△</span>Incidentes</button>
+        <button class="nav-item" data-view="maintenance"><span class="nav-icon">⚙</span>Mantenimiento</button>
+        <button class="nav-item" data-view="documents"><span class="nav-icon">▤</span>Documentación <span class="nav-alert" id="documentCount"></span></button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon">▥</span>Reportes</button>
+        <button class="nav-item" data-view="contingency"><span class="nav-icon">◇</span>Contingencia</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="local-badge"><span class="pulse"></span><span><b>Modo local</b><small>Datos en este navegador</small></span></div><button class="help-link" id="helpButton">ⓘ <span>Ayuda y datos</span></button></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuButton" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumb"><span>LoncoExpress</span><i>/</i><b id="crumbTitle">Resumen</b></div>
+        <div class="top-actions"><span class="today-label" id="todayLabel"></span><button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema" title="Cambiar tema"><span id="themeIcon">☼</span></button><button class="avatar" id="profileButton" title="Operador local">RF</button></div>
+      </header>
+      <section id="content" class="content" aria-live="polite"></section>
+      <footer class="app-footer"><span>Flota Control <span class="footer-dot">·</span> Espacio de trabajo local</span><span>Los cambios se guardan automáticamente</span></footer>
+    </main>
+  </div>
+  <dialog id="dialog" class="modal"></dialog>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
